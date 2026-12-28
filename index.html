@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #f8e9e5;
+    color: #633345;
+    font-family: 'Poppins', sans-serif;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.95), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(255,210,190,.7), transparent 40%),
+        linear-gradient(135deg,#fbe9e6,#f7dce1,#fff1df);
+    z-index: -2;
+    animation: romanticGlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes romanticGlow {
+    from { filter: saturate(1); transform: scale(1); }
+    to { filter: saturate(1.12); transform: scale(1.035); }
+}
+
+body::after {
+    content: "✧";
+    position: fixed;
+    font-size: 350px;
+    color: rgba(177,123,53,.07);
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* BACKGROUND STARS */
+
+.romantic-stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.romantic-star {
+    position: absolute;
+    color: rgba(177,123,53,.62);
+    font-size: 11px;
+    opacity: 0;
+    animation: starTwinkle 4.5s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(255,221,174,.8);
+}
+
+@keyframes starTwinkle {
+    0%,100% { opacity: 0; transform: scale(.65) rotate(0deg); }
+    45%,60% { opacity: .75; transform: scale(1.15) rotate(35deg); }
+}
+
+/* ROSE PETALS */
+
+.rose-petal {
+    position: fixed;
+    top: -35px;
+    z-index: 1;
+    pointer-events: none;
+    color: rgba(190,92,125,.58);
+    font-size: 20px;
+    animation: petalDrift linear forwards;
+}
+
+@keyframes petalDrift {
+    0% {
+        transform: translate3d(0,-5vh,0) rotate(0deg);
+        opacity: 0;
+    }
+    12% { opacity: .72; }
+    55% { transform: translate3d(35px,55vh,0) rotate(180deg); }
+    100% {
+        transform: translate3d(-25px,110vh,0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PASSWORD SCREEN */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background:
+        radial-gradient(circle at top,#fff0e8,transparent 60%),
+        linear-gradient(145deg,#f6dce1,#f9e9db,#f5d4dc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 25px;
+    border: 2px solid #c99b62;
+    outline: 1px solid rgba(177,123,53,.35);
+    outline-offset: 7px;
+    background: rgba(255,255,255,.65);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(143,64,89,.12);
+}
+
+.lock-box .symbol {
+    font-size: 55px;
+    color: #b17b35;
+    margin-bottom: 15px;
+}
+
+.lock-box h1 {
+    font-family: 'Great Vibes',cursive;
+    font-size: 48px;
+    color: #9b5266;
+    font-weight: normal;
+}
+
+.lock-box p {
+    margin: 15px 0 25px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #9b5266;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #c99b62;
+    border-radius: 6px;
+    background: #fffaf4;
+    color: #633345;
+    font-family: 'Poppins',sans-serif;
+    text-align: center;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.gold-btn {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#d9ad72,#f7dfae,#d9ad72);
+    color: #713b4e;
+    font-family: 'Poppins',sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(177,123,53,.25);
+}
+
+#error {
+    color: #a4516b;
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+/* MAIN WEBSITE */
+
+#mainContent {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 35px 20px 100px;
+    display: none;
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: #d9adad transparent;
+}
+
+.page.active {
+    display: block;
+    animation: pageAppear .6s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page > section {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* PAGE NAVIGATION */
+
+.page-nav {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 10px 15px;
+    border: 1px solid rgba(201,155,98,.4);
+    border-radius: 40px;
+    background: rgba(255,250,245,.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 25px rgba(143,64,89,.12);
+}
+
+.page-nav button {
+    min-width: 105px;
+    padding: 11px 18px;
+    border: 1px solid #c99b62;
+    border-radius: 25px;
+    background: linear-gradient(90deg,#f9e4d4,#fff8ed);
+    color: #713b4e;
+    font-family: 'Poppins',sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.page-nav button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(143,64,89,.15);
+}
+
+.page-nav button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.page-indicator {
+    min-width: 62px;
+    color: #9b5266;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* COMMON ELEMENTS */
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #b17b35;
+}
+
+.divider {
+    color: #c28e50;
+    font-size: 25px;
+    margin: 18px 0;
+    text-shadow: 0 0 14px rgba(201,155,98,.28);
+    animation: dividerGlow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes dividerGlow {
+    from { opacity: .72; }
+    to { opacity: 1; }
+}
+
+/* PAGE 1 */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 12px;
+    position: relative;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b17b35;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(65px,12vw,120px);
+    color: #9b5266;
+    font-weight: normal;
+    text-shadow: 0 5px 20px rgba(143,64,89,.12);
+}
+
+.hero h2 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(18px,4vw,32px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-top: 15px;
+    color: #704052;
+}
+
+.hero .subtitle {
+    margin-top: 18px;
+    color: #815365;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+.scroll-text {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a66a7b;
+}
+
+/* PAGE 2 */
+
+.countdown-section {
+    margin-top: 10vh !important;
+    padding: 30px 20px;
+    background: rgba(255,255,255,.3);
+    border-top: 1px solid rgba(198,162,100,.4);
+    border-bottom: 1px solid rgba(198,162,100,.4);
+}
+
+.countdown-section h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(48px,8vw,75px);
+    color: #9b5266;
+    margin-top: 15px;
+    font-weight: normal;
+}
+
+.countdown-message {
+    max-width: 650px;
+    margin: 18px auto;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #704052;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.time-box {
+    width: 90px;
+    padding: 16px 8px;
+    border: 1px solid #d3ae7a;
+    background: rgba(255,255,255,.8);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(143,64,89,.08);
+}
+
+.time-box span {
+    display: block;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 38px;
+    color: #9b5266;
+}
+
+.time-box small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b17b35;
+}
+
+.newyear-wish {
+    font-family: 'Great Vibes',cursive;
+    font-size: 35px;
+    color: #a4516b;
+    margin-top: 22px;
+}
+
+/* PAGE 3 - HEART CARDS */
+
+.promises {
+    padding: 25px 10px;
+}
+
+.section-heading {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(45px,8vw,72px);
+    font-weight: normal;
+    color: #9b5266;
+    margin-top: 12px;
+}
+
+.section-subtitle {
+    margin-top: 12px;
+    color: #b17b35;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.memory-message {
+    max-width: 650px;
+    margin: 18px auto 25px;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #704052;
+}
+
+/* INTERACTIVE CARDS */
+
+.heart-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.heart-card {
+    position: relative;
+    min-height: 190px;
+    padding: 23px 17px;
+    border: 1px solid rgba(201,155,98,.65);
+    border-radius: 18px;
+    background: linear-gradient(145deg,#fffaf5,#f8e2e3);
+    box-shadow: 0 8px 25px rgba(143,64,89,.10);
+    cursor: pointer;
+    text-align: center;
+    transition: transform .35s, box-shadow .35s, background .35s;
+    overflow: hidden;
+}
+
+.heart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(143,64,89,.16);
+}
+
+.heart-card.open {
+    background: linear-gradient(145deg,#fff8ed,#f4dce2);
+    transform: translateY(-3px);
+}
+
+.heart-card-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.heart-card-title {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #9b5266;
+    margin-bottom: 8px;
+}
+
+.heart-card-hint {
+    color: #b17b35;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.heart-card-reveal {
+    display: none;
+    margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(201,155,98,.45);
+    color: #704052;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 18px;
+    line-height: 1.55;
+    animation: revealText .45s ease;
+}
+
+.heart-card.open .heart-card-reveal {
+    display: block;
+}
+
+.heart-card.open .heart-card-hint {
+    display: none;
+}
+
+@keyframes revealText {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart-card-footer {
+    font-family: 'Great Vibes',cursive;
+    font-size: 31px;
+    color: #9b5266;
+    margin: 25px auto 10px;
+}
+
+/* PAGE 4 */
+
+.future-section {
+    margin-top: 8vh !important;
+    padding: 25px 15px;
+    background: rgba(255,255,255,.35);
+    border-top: 1px solid rgba(198,162,100,.4);
+    border-bottom: 1px solid rgba(198,162,100,.4);
+}
+
+.future-section h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(48px,8vw,75px);
+    color: #9b5266;
+    margin: 15px 0;
+    font-weight: normal;
+}
+
+.future-section > p {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #704052;
+    max-width: 650px;
+    margin: 15px auto;
+}
+
+.future-list {
+    max-width: 550px;
+    margin: 25px auto;
+    text-align: left;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 2;
+    color: #815365;
+}
+
+.future-list div {
+    margin: 7px 0;
+}
+
+/* PAGE 5 */
+
+#finalPage {
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#finalPage.active {
+    display: flex;
+}
+
+.final-card {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.5);
+    border: 1px solid rgba(201,155,98,.6);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(143,64,89,.12);
+}
+
+.final-top {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b17b35;
+}
+
+.final-title {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(45px,8vw,75px);
+    font-weight: normal;
+    color: #9b5266;
+    margin: 15px 0;
+}
+
+.final-ornament {
+    color: #c28e50;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.final-message {
+    max-width: 600px;
+    margin: 15px auto;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    line-height: 1.65;
+    color: #704052;
+}
+
+.final-highlight {
+    max-width: 580px;
+    margin: 25px auto;
+    font-family: 'Great Vibes',cursive;
+    font-size: 32px;
+    color: #9b5266;
+}
+
+.forever-title {
+    font-family: 'Great Vibes',cursive;
+    font-size: 45px;
+    color: #9b5266;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.final-promise {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #704052;
+}
+
+.final-signature {
+    font-family: 'Great Vibes',cursive;
+    font-size: 38px;
+    color: #9b5266;
+    margin-top: 20px;
+}
+
+.final-names {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #b17b35;
+    margin-top: 20px;
+}
+
+/* SURPRISE POPUP */
+
+#surpriseModal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(68,27,44,.72);
+    backdrop-filter: blur(7px);
+}
+
+#surpriseModal.show {
+    display: flex;
+}
+
+.surprise-card {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px 25px;
+    text-align: center;
+    border: 2px solid #c99b62;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#fffaf5,#f8e1e5,#fff1df);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: surprisePop .5s ease;
+}
+
+@keyframes surprisePop {
+    from {
+        transform: scale(.75) translateY(25px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.surprise-sparkle {
+    font-size: 34px;
+    color: #c28e50;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+}
+
+.surprise-heading {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(38px,7vw,62px);
+    font-weight: normal;
+    color: #9b5266;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.surprise-message {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(34px,6.5vw,58px);
+    line-height: 1.4;
+    color: #9b5266;
+    margin: 15px auto 20px;
+}
+
+.surprise-subtext {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(20px,3.5vw,27px);
+    font-style: italic;
+    color: #815365;
+    margin-top: 15px;
+}
+
+.surprise-close {
+    margin-top: 28px;
+    padding: 12px 28px;
+    border: 1px solid #c99b62;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#d9ad72,#f7dfae,#d9ad72);
+    color: #713b4e;
+    font-family: 'Poppins',sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.surprise-close:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(177,123,53,.25);
+}
+
+.surprise-heart {
+    font-size: 25px;
+    margin-top: 18px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
+
+/* FLOATING WORDS */
+
+.floating-word {
+    position: fixed;
+    bottom: -50px;
+    color: #b65c79;
+    font-family: 'Great Vibes',cursive;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 12s linear forwards;
+    z-index: 0;
+    opacity: .65;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% { opacity: .65; }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width:700px) {
+    .heart-card-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .heart-card {
+        padding: 18px 12px;
+        min-height: 165px;
+    }
+
+    .heart-card-title {
+        font-size: 20px;
+    }
+
+    .heart-card-reveal {
+        font-size: 16px;
+    }
+
+    .memory-message {
+        font-size: 17px;
+    }
+
+    .page-nav {
+        gap: 10px;
+        padding: 8px 10px;
+    }
+
+    .page-nav button {
+        min-width: 92px;
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+    .page-indicator {
+        min-width: 48px;
+    }
+
+    .surprise-card {
+        padding: 28px 18px;
+    }
+}
+
+@media (max-width:400px) {
+    .heart-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heart-card {
+        min-height: 145px;
+    }
+
+    .page-nav {
+        gap: 6px;
+    }
+
+    .page-nav button {
+        min-width: 75px;
+        padding: 9px 10px;
+    }
+}
+
+@media (max-height:550px) {
+    .page {
+        padding-top: 10px;
+        padding-bottom: 72px;
+    }
+
+    #finalPage .final-card {
+        padding: 8px 18px;
+    }
+
+    #finalPage .final-title {
+        font-size: 39px;
+    }
+
+    #finalPage .final-message,
+    #finalPage .final-promise {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    #finalPage .final-highlight {
+        font-size: 24px;
+        margin: 5px auto;
+    }
+
+    #finalPage .final-signature {
+        font-size: 27px;
+        margin-top: 5px;
+    }
+
+    #finalPage .final-ornament {
+        margin: 4px 0;
+    }
+
+    #finalPage .forever-title {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="romantic-stars" id="romanticStars" aria-hidden="true"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lockScreen">
+    <div class="lock-box">
+
+        <div class="symbol">✧</div>
+
+        <h1>A New Chapter Awaits</h1>
+
+        <p>ONLY FOR THE ONE I LOVE</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter our secret password"
+        >
+
+        <button class="gold-btn" onclick="unlock()">
+            OPEN OUR 2027 ♡
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainContent">
+
+<!-- PAGE 1: HERO -->
+
+<div class="page active" data-page="0">
+
+<section class="hero">
+
+    <div class="top-label">
+        ✧ THE BEGINNING OF SOMETHING BEAUTIFUL ✧
+    </div>
+
+    <h1>Welcome 2027</h1>
+
+    <h2>365 NEW DAYS • 12 NEW CHAPTERS</h2>
+
+    <div class="divider">✦ ❀ ✦</div>
+
+    <p class="subtitle">
+        Another year has arrived,<br>
+        and my favourite part of it<br>
+        is knowing that I have you.
+    </p>
+
+    <div class="divider">❦</div>
+
+    <p style="font-family:'Great Vibes';font-size:36px;color:#9b5266;">
+        A new year, with my forever person ❤️
+    </p>
+
+    <div class="scroll-text">
+        YOUR STORY, ONE PAGE AT A TIME ✨
+    </div>
+
+</section>
+</div>
+
+<!-- PAGE 2: COUNTDOWN -->
+
+<div class="page" data-page="1">
+
+<section class="countdown-section">
+
+    <div class="small-heading">
+        A MOMENT WE WILL REMEMBER
+    </div>
+
+    <h2>Cheers to 2027!</h2>
+
+    <p class="countdown-message">
+        One more year of laughter, love, little arguments,
+        silly moments, beautiful memories and endless togetherness.
+
+        <br><br>
+
+        Here's to making this year our most beautiful one yet.
+    </p>
+
+    <div class="divider">✧ ✧ ✧</div>
+
+    <div class="small-heading">
+        COUNTDOWN TO OUR NEW BEGINNING
+    </div>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+    <div id="newYearStatus" class="newyear-wish">
+        Something beautiful is waiting for us ❤️
+    </div>
+
+</section>
+</div>
+
+<!-- PAGE 3: A FEW THINGS FROM MY HEART -->
+
+<div class="page" data-page="2">
+
+<section class="promises">
+
+    <div class="small-heading">
+        BEFORE WE BEGIN ANOTHER CHAPTER
+    </div>
+
+    <h1 class="section-heading">
+        A Few Things From My Heart ❤️
+    </h1>
+
+    <p class="section-subtitle">
+        NOT A LETTER • JUST A FEW THINGS I WANT YOU TO KNOW
+    </p>
+
+    <div class="divider">❀ ❦ ❀</div>
+
+    <p class="memory-message">
+        My Meghana, my loveee, my everything...
+
+        <br><br>
+
+        There are a few things I want you to carry
+        into this new year. Tap each little card
+        and let me tell you what's in my heart. ❤️
+    </p>
+
+    <div class="heart-card-grid">
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">💗</div>
+
+            <h3 class="heart-card-title">
+                You Were My Favourite Part
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                Trust me, the best part of my entire year
+                has been YOU.
+
+                You made me understand what genuine love
+                feels like, what it means to miss someone,
+                and how the smallest things can become
+                special just because you're a part of them.
+            </div>
+
+        </div>
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">🥺</div>
+
+            <h3 class="heart-card-title">
+                I'm Not Perfect, But...
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                I know I haven't always been perfect.
+                I've made mistakes and sometimes might
+                have hurt you without intending to.
+
+                I'm genuinely sorry, my love.
+                I want to learn from those mistakes,
+                understand you better and become better
+                for us.
+            </div>
+
+        </div>
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">🫶</div>
+
+            <h3 class="heart-card-title">
+                It's Always Us
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                I want you to know that I'll always
+                be here for you.
+
+                No matter what happens, I'll stand
+                by your side. Stay with me, believe
+                in us and fight for us when things
+                get difficult.
+
+                We don't have to be perfect.
+                We just have to never give up on each other.
+            </div>
+
+        </div>
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">✈️</div>
+
+            <h3 class="heart-card-title">
+                Our Little Future
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                Meghana, I'm genuinely looking forward
+                to meeting you this year.
+
+                I'll try my absolute best to visit you.
+                I want to spend time with you, make
+                beautiful memories, visit places together
+                and fulfil all those little dreams
+                we've spoken about.
+            </div>
+
+        </div>
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">💍</div>
+
+            <h3 class="heart-card-title">
+                My Promise To You
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                This year, I'll love you more,
+                but more importantly, I'll love you better.
+
+                I'll care for you more, be more patient,
+                understand you better and put more effort
+                into being the boyfriend you deserve.
+
+                I want my actions to make you feel loved,
+                valued, respected and secure.
+            </div>
+
+        </div>
+
+        <div class="heart-card" onclick="toggleHeartCard(this)">
+
+            <div class="heart-card-icon">❤️</div>
+
+            <h3 class="heart-card-title">
+                One Last Thing...
+            </h3>
+
+            <div class="heart-card-hint">
+                TAP TO OPEN ♡
+            </div>
+
+            <div class="heart-card-reveal">
+                Thank you for being the best part
+                of my year, my Jannuuu.
+
+                I don't know exactly what this new year
+                has planned for us, but I know I want
+                you to be a part of every bit of it.
+
+                I love you, Meghana.
+                More than yesterday, and hopefully
+                a little more every single day. ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <p class="heart-card-footer">
+        No matter what this year brings, I choose you. ❤️
+    </p>
+
+</section>
+</div>
+
+<!-- PAGE 4: OUR PROMISES FOR 2027 -->
+
+<div class="page" data-page="3">
+
+<section class="future-section">
+
+    <div class="small-heading">
+        LOOKING FORWARD
+    </div>
+
+    <h2>Our Promises for 2027</h2>
+
+    <div class="divider">❀ ❦ ❀</div>
+
+    <p>
+        A new year means new memories,
+        new experiences and new dreams.
+
+        But some things will never change.
+    </p>
+
+    <div class="future-list">
+
+        <div>♡ To always choose each other.</div>
+
+        <div>♡ To understand each other, even on difficult days.</div>
+
+        <div>♡ To never let distance make us feel distant.</div>
+
+        <div>♡ To celebrate every little achievement together.</div>
+
+        <div>♡ To make time for each other, no matter how busy life gets.</div>
+
+        <div>♡ To never stop making each other smile.</div>
+
+        <div>♡ To keep falling in love, again and again.</div>
+
+    </div>
+
+    <div class="divider">✧</div>
+
+    <p style="font-family:'Great Vibes';font-size:37px;color:#9b5266;">
+        New year, same person, stronger love. ❤️
+    </p>
+
+</section>
+</div>
+
+<!-- PAGE 5: OUR FOREVER -->
+
+<div class="page" data-page="4" id="finalPage">
+
+    <section class="final-card">
+
+        <div class="final-top">
+            ✧ A NEW YEAR • A FOREVER LOVE ✧
+        </div>
+
+        <h1 class="final-title">
+            To Another Year of Us
+        </h1>
+
+        <div class="final-ornament">
+            ✦ ❀ ✦
+        </div>
+
+        <p class="final-message">
+
+            I don't know what this new year has planned
+            for us, but I know one thing for certain.
+
+            <br><br>
+
+            There will be beautiful days, unexpected
+            challenges, countless laughs and perhaps
+            a few tears.
+
+            <br><br>
+
+            But I don't wish for a perfect year.
+            I just wish for a year with you.
+
+        </p>
+
+        <div class="final-highlight">
+            More memories, more adventures,
+            and a thousand more reasons to love you.
+        </div>
+
+        <div class="final-ornament">
+            ❦ 💍 ❦
+        </div>
+
+        <h2 class="forever-title">
+            Will You Be Mine Forever?
+        </h2>
+
+        <p class="final-promise">
+
+            Here's to our yesterday,<br>
+            our today,<br>
+            and every tomorrow we get to share.
+
+        </p>
+
+        <div class="final-signature">
+            Happy New Year, My Love! ❤️
+        </div>
+
+        <div class="final-names">
+            MEGHANA & ARCHIT • ONE LOVE • ENDLESS YEARS
+        </div>
+
+    </section>
+
+</div>
+
+<!-- THE SURPRISE POPUP -->
+
+<div id="surpriseModal">
+
+    <div class="surprise-card">
+
+        <div class="surprise-sparkle">
+            ✧ ✦ ✧
+        </div>
+
+        <h2 class="surprise-heading">
+            One More Surprise, My Love!
+        </h2>
+
+        <div class="divider">
+            ❀ ❦ ❀
+        </div>
+
+        <div class="surprise-message">
+
+            I love you Meghanaaaa,<br>
+            My Love,<br>
+            My Jannuuu,<br>
+            My Bangaram,<br>
+            My Priyatama,<br>
+            My Wife,<br>
+            My Life,<br>
+            My Everything ❤️
+
+        </div>
+
+        <div class="surprise-ornament">
+            ✦ ♡ ✦
+        </div>
+
+        <p class="surprise-subtext">
+            I'll be screaming this till eternity.
+        </p>
+
+        <div class="surprise-heart">
+            ❤️
+        </div>
+
+        <button class="surprise-close" onclick="closeSurprise()">
+            I LOVE YOU TOO ♡
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PAGE NAVIGATION -->
+
+<div class="page-nav" id="pageNav">
+
+    <button id="prevBtn" onclick="changePage(-1)">
+        ← PREVIOUS
+    </button>
+
+    <div class="page-indicator" id="pageIndicator">
+        1 / 5
+    </div>
+
+    <button id="nextBtn" onclick="changePage(1)">
+        NEXT →
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+const correctPassword = "Bangaram1111";
+
+function unlock() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        document.getElementById("mainContent").style.display = "block";
+
+        startFloatingWords();
+        startRosePetals();
+        updateCountdown();
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Oops! That's not the right password, my love. Try again 💗";
+
+        document.getElementById("password").value = "";
+
+    }
+
+}
+
+document.getElementById("password").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            unlock();
+        }
+    }
+);
+
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+
+const totalPages = 5;
+
+function changePage(direction) {
+
+    const nextPage = currentPage + direction;
+
+    if (nextPage < 0 || nextPage >= totalPages) {
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    currentPage = nextPage;
+
+    const activePage = document.querySelector(
+        `.page[data-page="${currentPage}"]`
+    );
+
+    activePage.classList.add("active");
+
+    activePage.scrollTop = 0;
+
+    updateNavigation();
+
+    if (currentPage === 4 && direction === 1) {
+        openSurprise();
+    }
+
+}
+
+function updateNavigation() {
+
+    document.getElementById("pageIndicator").innerText =
+        `${currentPage + 1} / ${totalPages}`;
+
+    document.getElementById("prevBtn").disabled =
+        currentPage === 0;
+
+    document.getElementById("nextBtn").innerText =
+        currentPage === totalPages - 1
+            ? "FINISH ❤️"
+            : "NEXT →";
+
+}
+
+
+/* INTERACTIVE HEART CARDS */
+
+function toggleHeartCard(card) {
+
+    card.classList.toggle("open");
+
+}
+
+
+/* SURPRISE POPUP */
+
+function openSurprise() {
+
+    document.getElementById("surpriseModal")
+        .classList.add("show");
+
+}
+
+function closeSurprise() {
+
+    document.getElementById("surpriseModal")
+        .classList.remove("show");
+
+    createSurpriseHearts();
+
+}
+
+function createSurpriseHearts() {
+
+    const heartSymbols = ["❤️","💕","💗","💖","✨"];
+
+    for (let i = 0; i < 22; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating-word";
+
+        heart.innerText =
+            heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+        heart.style.left = Math.random() * 90 + "%";
+
+        heart.style.bottom = "-30px";
+
+        heart.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        heart.style.zIndex = "3001";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        },10000);
+
+    }
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown",function(event) {
+
+    if (
+        document.getElementById("mainContent").style.display !== "block"
+    ) return;
+
+    if (
+        document.getElementById("surpriseModal").classList.contains("show")
+    ) {
+
+        if (event.key === "Escape") {
+            closeSurprise();
+        }
+
+        return;
+
+    }
+
+    if (event.key === "ArrowRight") {
+        changePage(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changePage(-1);
+    }
+
+});
+
+
+/* NEW YEAR COUNTDOWN */
+
+const newYearDate =
+    new Date("2027-01-01T00:00:00+05:30");
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const difference = newYearDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        document.getElementById("newYearStatus").innerText =
+            "Happy New Year 2027, My Love! ❤️";
+
+        return;
+
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2,"0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2,"0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2,"0");
+
+}
+
+setInterval(updateCountdown,1000);
+
+
+/* FLOATING ROMANTIC WORDS */
+
+const words = [
+
+    "Happy New Year ❤️",
+    "My Bangaram",
+    "Forever Together",
+    "2027 ✨",
+    "My Meghana",
+    "Your Archit",
+    "My Love",
+    "Endless Love",
+    "Only Yours",
+    "My Favourite Person",
+    "I Choose You",
+    "Our Forever",
+    "My Prapancham",
+    "New Beginnings ❤️"
+
+];
+
+let floatingStarted = false;
+
+function startFloatingWords() {
+
+    if (floatingStarted) return;
+
+    floatingStarted = true;
+
+    setInterval(() => {
+
+        const word = document.createElement("div");
+
+        word.className = "floating-word";
+
+        word.innerText =
+            words[Math.floor(Math.random() * words.length)];
+
+        word.style.left =
+            Math.random() * 90 + "%";
+
+        word.style.fontSize =
+            (18 + Math.random() * 18) + "px";
+
+        document.body.appendChild(word);
+
+        setTimeout(() => {
+            word.remove();
+        },12000);
+
+    },1200);
+
+}
+
+
+/* ROMANTIC ROSE PETALS */
+
+let petalsStarted = false;
+
+function startRosePetals() {
+
+    if (petalsStarted) return;
+
+    petalsStarted = true;
+
+    setInterval(() => {
+
+        const petal = document.createElement("div");
+
+        petal.className = "rose-petal";
+
+        petal.textContent =
+            ["❀","✿","♡"][Math.floor(Math.random() * 3)];
+
+        petal.style.left = Math.random() * 100 + "vw";
+
+        petal.style.fontSize =
+            (13 + Math.random() * 13) + "px";
+
+        petal.style.animationDuration =
+            (10 + Math.random() * 9) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(),20000);
+
+    },1800);
+
+}
+
+
+/* ROMANTIC STARS */
+
+function createStars() {
+
+    const container =
+        document.getElementById("romanticStars");
+
+    for (let i = 0; i < 35; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "romantic-star";
+
+        star.textContent = "✧";
+
+        star.style.left = Math.random() * 100 + "%";
+
+        star.style.top = Math.random() * 100 + "%";
+
+        star.style.animationDelay =
+            Math.random() * 5 + "s";
+
+        container.appendChild(star);
+
+    }
+
+}
+
+createStars();
+
+updateNavigation();
+
+</script>
+
+</body>
+</html>
